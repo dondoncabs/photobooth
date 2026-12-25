@@ -1,0 +1,257 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cabural Photobooth '26</title><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#c81d60"><link rel="preconnect" href="https://script.google.com" crossorigin><link rel="icon" href="data:,"><link href="https://fonts.googleapis.com/css2?family=Oi&family=Sansita+Swashed:wght@900&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><style>
+*{box-sizing:border-box;margin:0}body{font:17px/1.4 -apple-system,Roboto,"Segoe UI",sans-serif;color:#0c4633;background:#fff3d6;min-height:100vh}
+.weave{height:14px;background:repeating-linear-gradient(135deg,#c81d60 0 14px,#f6b51e 14px 28px,#0c6b46 28px 42px,#3a1f63 42px 56px)}
+main{max-width:560px;margin:auto;padding:16px 16px 40px}
+h1{font:900 34px/1 "Sansita Swashed",serif;color:#c81d60;text-wrap:balance}h1 span{color:#0c4633;display:block;font-size:21px;margin-bottom:4px}
+p{margin:8px 0 12px}.b{display:block;width:100%;border:0;border-radius:16px;font-family:inherit;font-weight:700;font-size:20px;line-height:1.2;padding:19px 16px;margin:12px 0;text-align:center;text-decoration:none;cursor:pointer}
+.cam{background:#c81d60;color:#fff}.pick{background:#0c4633;color:#fff}.send{background:#f6b51e;color:#2a1a00}.line{background:none;border:2px solid #0c4633;color:#0c4633}.b:disabled,.off{opacity:.5}
+label.n{display:block;font-weight:600;margin-top:16px}input[type=text]{width:100%;font:inherit;padding:13px;border:2px solid #0c4633;border-radius:12px;background:#fff;color:#0c4633;margin-top:5px}
+#cv,#out{display:block;width:100%;aspect-ratio:3/2;border-radius:10px;box-shadow:0 3px 14px #3a1f6333;-webkit-touch-callout:default}#cv{cursor:pointer}
+#m{font-weight:600;font-size:19px;margin:14px 0;scroll-margin-top:12px}#m:empty{margin:0}#m.bad{color:#a3123f}.s{font-size:14px;opacity:.85;margin-top:16px}
+#ed,#wt,#al,#big{position:fixed;left:0;top:0;right:0;bottom:0;background:#fff3d6;z-index:9;overflow:auto;padding:18px 16px 30px}#ed>div,#wt>div,#al>div,#big>div{max-width:560px;margin:auto}#ed h2,#wt h2,#al h2{font:900 27px/1.1 "Sansita Swashed",serif;color:#c81d60}
+#ec{display:block;width:100%;border-radius:8px;border:4px solid #f6b51e;touch-action:none;cursor:grab;background:#181818}.z{display:grid;grid-template-columns:64px 1fr 64px;gap:10px}.z .b{padding:16px 4px;margin:12px 0 0}.z .b:nth-child(odd){font-size:28px;padding:8px 0}
+#ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}#ag button{border:0;padding:0;border-radius:8px;overflow:hidden;background:#e9dcb8;aspect-ratio:3/2;cursor:pointer}#ag img,#bi{display:block;width:100%;height:100%;object-fit:cover}#bi{height:auto;min-height:180px;border-radius:10px;background:#e9dcb8}#big{z-index:10}#af{display:block;text-align:center;color:#0c4633}
+#wt{text-align:center;padding-top:9vh}#wc{display:block;width:100%;aspect-ratio:184/116;margin:14px 0 0;border-radius:12px;background:#bfe6f2}#wg{position:relative;height:44px;margin:14px 0 0;border:3px solid #0c4633;border-radius:14px;background:#fff;overflow:hidden}#wg i{position:absolute;left:0;top:0;bottom:0;width:0;background:repeating-linear-gradient(135deg,#f6b51e 0 12px,#f8c64f 12px 24px)}#wp{position:relative;font-size:22px;line-height:38px}#wm{font-weight:600;font-size:19px;min-height:54px}
+@keyframes pop{from{opacity:0;transform:scale(.85) rotate(-2deg)}}#out.new{animation:pop .5s cubic-bezier(.2,1.4,.4,1)}@media(prefers-reduced-motion:reduce){#out.new{animation:none}}
+#cr{display:block;width:230px;max-width:70%;margin:26px auto 0}[hidden]{display:none!important}
+</style></head><body><div class="weave"></div><main>
+<h1><span>Hello fellow cousins!</span>Upload your pictures here</h1>
+<p id="top">Pick 4 photos, 1 big and 3 small. Your souvenir goes straight to the Photobooth Wall and into the family album. You keep a copy too.</p>
+<canvas id="cv" width="1200" height="800" role="img" aria-label="Your souvenir: one big photo and three small ones"></canvas><img id="out" alt="Your finished souvenir" hidden>
+<div id="m" role="status"></div>
+<div id="add"><label class="b cam"><span id="ct">Take a photo</span><input id="c" type="file" accept="image/*" capture="environment" hidden></label>
+<label class="b pick"><span id="ft">Choose from phone</span><input id="f" type="file" accept="image/*" multiple hidden></label></div>
+<input id="r" type="file" accept="image/*" hidden>
+<div id="go" hidden><label class="n">Your name (optional)<input id="w" type="text" maxlength="40" placeholder="Ate Jen, Team Magenta"></label>
+<button class="b send" id="s">Looks good, send it!</button></div>
+<div id="end" hidden><button class="b send" id="sv">Save my souvenir</button>
+<p class="s" id="ios" hidden>On iPhone: tap Save, then Save Image. Or press and hold the picture and choose Save to Photos.</p>
+<button class="b pick" id="all">See and download everyone's photos</button>
+<button class="b line" id="more">Make another one</button></div>
+<p class="s" id="ia" hidden><b>Photo buttons not working?</b> <a id="ic" target="_top" href="https://dondoncabs.github.io/photobooth/">Open this page in Chrome</a>, or tap the 3 dots at the top and choose "Open in browser".</p>
+<p class="s">Anyone with the family album link can view and download these photos. Want one taken down? Tell Dondon.</p>
+<img id="cr" alt="Reymundo&ndash;Teodora Cabural Family Reunion '26" hidden>
+</main>
+<div id="wt" role="dialog" aria-modal="true" aria-labelledby="wh" hidden><div><h2 id="wh">Please wait...</h2><canvas id="wc" aria-hidden="true"></canvas>
+<div id="wg" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i id="wb"></i><b id="wp">0%</b></div><p id="wm" role="status"></p><p class="s" id="wk">Keep this page open until you see your souvenir.</p>
+<div id="wf" hidden><button class="b send" id="wr">Try again</button><button class="b line" id="wx">Back to my photos</button></div></div></div>
+<div id="al" role="dialog" aria-modal="true" aria-labelledby="ah" hidden><div><h2 id="ah">Everyone's photos</h2><p id="am" role="status"></p><div id="ag"></div>
+<button class="b cam" id="ax">Back to my souvenir</button><a class="s" id="af" target="_blank" rel="noopener noreferrer" hidden>Open the album in Google Drive</a></div></div>
+<div id="big" role="dialog" aria-modal="true" aria-label="Souvenir" hidden><div><img id="bi" alt="Souvenir" referrerpolicy="no-referrer"><p id="bw"></p><button class="b send" id="bs">Save this photo</button><button class="b line" id="bx">Back to all photos</button></div></div>
+<div id="ed" role="dialog" aria-modal="true" aria-labelledby="eh" hidden><div><h2 id="eh"></h2><p>Drag to move. Pinch or tap + to zoom.</p><canvas id="ec"></canvas>
+<div class="z"><button class="b line" id="zo" aria-label="Smaller">&minus;</button><button class="b line" id="zf"></button><button class="b line" id="zi" aria-label="Bigger">+</button></div>
+<button class="b cam" id="eb">Make this the big photo</button><button class="b line" id="er">Use a different photo</button><button class="b pick" id="ex">Done</button></div></div>
+<script>
+/* Finds heads in a photo, on the device itself, so a frame can be filled without cutting anyone.
+   Detector: pico by Nenad Markus, MIT license, github.com/nenadmarkus/pico */
+function finder(B64){var bin=atob(B64),B=new ArrayBuffer(bin.length),U=new Uint8Array(B);for(var i=0;i<bin.length;i++)U[i]=bin.charCodeAt(i);
+ var v=new DataView(B),d=v.getInt32(0,true),n=v.getInt32(4,true),sc=v.getFloat32(8,true),L=1<<d,H=new Float32Array(B.slice(12,12+4*n)),O=new Int8Array(B,12+4*n,L*n),raw=new Int8Array(B,12+4*n+L*n);
+ // The same test points, also turned a little left and right, because people tilt their heads.
+ var A=[0,.42,-.42].map(function(a){var T=new Int16Array(4*L*n),p=0;for(var t=0;t<n;t++)for(var i=1;i<L;i++)for(var j=0;j<4;j+=2,p+=2){var r=raw[p],c=raw[p+1],k=4*L*t+4*i+j;T[k]=Math.round(r*Math.cos(a)+c*Math.sin(a));T[k+1]=Math.round(c*Math.cos(a)-r*Math.sin(a))}return T});
+ function hit(T,P,w,r,c,s){var o=0,k=0;r*=256;c*=256;for(var i=0;i<n;i++){var x=1;for(var j=0;j<d;j++){var q=k+4*x;x=2*x+(P[((r+T[q]*s)>>8)*w+((c+T[q+1]*s)>>8)]<=P[((r+T[q+2]*s)>>8)*w+((c+T[q+3]*s)>>8)]?1:0)}o+=O[L*i+x-L]*sc;if(o<=H[i])return-1;k+=4*L}return o-H[n-1]}
+ return async function(img){var a=img.naturalWidth||img.width,b=img.naturalHeight||img.height,k=Math.min(1,640/Math.max(a,b)),w=Math.round(a*k),h=Math.round(b*k),c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(img,0,0,w,h);
+  var D=x.getImageData(0,0,w,h).data,P=new Uint8Array(w*h),F=[],G=[],t0=Date.now();for(var i=0;i<P.length;i++)P[i]=(2*D[4*i]+7*D[4*i+1]+D[4*i+2])/10;
+  for(var m=0;m<3;m++)for(var s=20;s<Math.min(w,h)*.9;s*=1.12){var e=Math.max(s*.1,2)>>0,o=Math.ceil(s*(m?.7:.5))+1;for(var r=o;r<=h-o;r+=e){for(var q=o;q<=w-o;q+=e){var z=hit(A[m],P,w,r,q,s);if(z>0)F.push([r,q,s,z])}if(Date.now()-t0>40){await new Promise(function(g){setTimeout(g,0)});t0=Date.now()}}}
+  F.sort(function(m,n){return n[3]-m[3]});F.forEach(function(f){if(f.u)return;var g=[0,0,0,0],n=0;F.forEach(function(j){if(j.u)return;var y=Math.max(0,Math.min(f[0]+f[2]/2,j[0]+j[2]/2)-Math.max(f[0]-f[2]/2,j[0]-j[2]/2)),l=Math.max(0,Math.min(f[1]+f[2]/2,j[1]+j[2]/2)-Math.max(f[1]-f[2]/2,j[1]-j[2]/2));if(y*l/(f[2]*f[2]+j[2]*j[2]-y*l)>.2){j.u=1;g[0]+=j[0];g[1]+=j[1];g[2]+=j[2];g[3]+=j[3];n++}});G.push([g[0]/n,g[1]/n,g[2]/n,g[3]])});
+  // Hair and chin are outside the detected square, so every head gets extra room.
+  // At least one clear face is needed. Weak ones only make the kept area bigger, so a mistake never cuts anyone.
+  G=G.filter(function(g){return g[3]>8});if(!G.some(function(g){return g[3]>=22}))return null;var u={l:1,t:1,r:0,b:0,n:G.length};if(finder.debug)u.g=G.map(function(g){return[g[1]/w,g[0]/h,g[2]/w,g[3]]});
+  G.forEach(function(g){u.l=Math.min(u.l,(g[1]-g[2]*.8)/w);u.r=Math.max(u.r,(g[1]+g[2]*.8)/w);u.t=Math.min(u.t,(g[0]-g[2]*.95)/h);u.b=Math.max(u.b,(g[0]+g[2]*.8)/h)});u.l=Math.max(0,u.l);u.t=Math.max(0,u.t);u.r=Math.min(1,u.r);u.b=Math.min(1,u.b);return u}}
+/* First size and place of an a x b photo in a w x h frame. With heads: as full as it can be with every head inside.
+   When only thin bars would be left beside the photo, it fills the frame: the room around the heads is enough for that.
+   Without: trims at most 15% off the bottom, never the top. */
+function aim(a,b,w,h,u){var cover=Math.max(w/a,h/b),all=Math.min(w/a,h/b);if(!u)return{z:Math.min(cover,all/.85),fx:.5,fy:0};
+ var z=Math.max(all,Math.min(cover,w/((u.r-u.l)*a),h/((u.b-u.t)*b)));return place(a,b,w,h,u,z>cover*.87?cover:z)}
+/* Sideways: as close to the middle as the heads allow. Up and down: heads in the middle. */
+function place(a,b,w,h,u,z){var o=a*z-w,q=b*z-h;function c(v){return Math.max(0,Math.min(1,v))}if(!u)return{z:z,fx:.5,fy:0};
+ return{z:z,fx:o<1?.5:Math.max(c((u.r*a*z-w)/o),Math.min(.5,c(u.l*a*z/o))),fy:q<1?0:c(((u.t+u.b)/2*b*z-h/2)/q)}}
+/* A small, very soft copy of the photo for the space beside it. */
+function soft(img){var a=img.naturalWidth||img.width,b=img.naturalHeight||img.height,c=img,m=Math.max(a,b),s=m;function to(t){var d=document.createElement('canvas');d.width=Math.max(1,Math.round(a*t/m));d.height=Math.max(1,Math.round(b*t/m));var x=d.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(c,0,0,d.width,d.height);c=d;s=t}
+ while(s>64)to(Math.max(32,s/2));to(32);while(s<256)to(s*2);return c}
+/* "Please wait" scene: a Cabural cousin walks to the reunion while the souvenir is being sent.
+   Everything is drawn with small squares, so there is nothing to download and old phones stay quick. */
+function walker(cv){
+ var x=cv.getContext('2d'),VW=184,VH=116,G=94,J=92,k=1,on=false,raf=0,last=0,d=0,t=0,p=0,mode='walk',mt=0,done=null,ate=Math.random()<.5,hop=0,spark=[],got=0,still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var C={k:'#1d1410',s:'#c98a5b',z:'#a8693f',w:'#fff8e6',v:'#e6d5ab',g:'#d9a21b',p:'#3a1f63',m:'#c81d60',n:'#94124a',y:'#f6b51e',e:'#0c6b46',f:'#0c4633',b:'#5b3416',l:'#2f9e8f',c:'#cfd6de',d:'#8d97a5',o:'#f08a24'};
+ function R(a,b,w,h,c){x.fillStyle=C[c]||c;x.fillRect(Math.round(a),Math.round(b),w,h)}
+ function size(){var w=cv.clientWidth||320;k=Math.max(1,Math.min(5,Math.round(w*Math.min(2,window.devicePixelRatio||1)/VW)));cv.width=VW*k;cv.height=VH*k}
+ /* kuya wears a barong, ate wears a baro't saya; both face right */
+ function head(a,b){
+  if(ate){R(a+2,b+1,9,13,'k');R(a+1,b+4,3,13,'k')}
+  R(a+3,b,8,3,'k');R(a+2,b+2,10,4,'k');R(a+4,b+4,8,7,'s');R(a+3,b+6,2,3,'s');R(a+12,b+7,1,2,'s');R(a+4,b+4,ate?3:2,2,'k');if(ate)R(a+7,b+3,5,1,'k');else{R(a+6,b+3,6,2,'k');R(a+10,b+5,2,1,'k')}
+  R(a+9,b+6,1,2,'k');R(a+9,b+9,3,1,'n');R(a+7,b+8,1,1,'z');
+  if(ate){R(a+2,b+1,4,4,'m');R(a+3,b+2,2,2,'y')}}
+ function cousin(a,b,f,sit){var q=[3,1,-2,-3,-1,2][f%6],r=-q,u=[0,1,0,0,1,0][f%6];b-=u;
+  if(!sit){var L=function(o,c){R(a+5+o,b+25,3,ate?4:6,ate?'s':c);R(a+5+o,b+(ate?29:31),5,2,'b')};L(r,'p');L(q,'p')}
+  if(ate){R(a+4,b+20,8,2,'m');R(a+3,b+22,10,3,'m');R(a+2,b+25,12,2,'n');for(var i=0;i<4;i++){R(a+3+i*3,b+23,1,1,'y');R(a+2+i*3,b+26,2,1,'y')}}
+  else{R(a+4,b+22,8,4,'p')}
+  R(a+4,b+12,8,ate?8:11,'w');R(a+8,b+12,1,ate?7:10,'g');R(a+6,b+14,1,1,'v');R(a+10,b+14,1,1,'v');R(a+6,b+17,1,1,'v');R(a+10,b+17,1,1,'v');R(a+4,b+12,1,ate?8:11,'v');
+  var h=sit?-3:q;if(ate)R(a+3,b+10,8,3,'w');R(a+6+h/3,b+13,3,5,ate?'w':'v');R(a+6+h/1.5,b+17,3,4,ate?'s':'v');R(a+6+h,b+20,3,2,'s');head(a,b)}
+ function palm(a){for(var i=0;i<9;i++)R(a+Math.sin(i/3)*2,G-6-i*5,3,5,i%2?'b':'#7a4a22');var q=a+1,r=G-52;[[-12,2],[-9,-3],[-3,-6],[4,-6],[9,-2],[11,3]].forEach(function(z,i){R(q+z[0]/2-2,r+z[1]/2,7,2,'e');R(q+z[0]-2,r+z[1]+1,6,2,i%2?'e':'#2f8f5b');R(q+z[0]*1.4,r+z[1]+4,3,2,'e')});R(q-1,r+3,2,2,'o');R(q+2,r+4,2,2,'o')}
+ function kubo(a){for(var i=0;i<9;i++)R(a+9-i,G-39+i*2,16+i*2,2,i%2?'#c79345':'#b27d33');R(a+4,G-21,26,14,'#e2bd77');for(i=0;i<7;i++)R(a+4+i*4,G-21,1,14,'#c79a55');R(a+13,G-18,8,11,'b');R(a+6,G-7,2,7,'b');R(a+26,G-7,2,7,'b');R(a+14,G-7,6,2,'b');R(a+15,G-4,6,2,'b')}
+ function photo(a,b){R(a,b,11,12,'#ffffff');R(a+1,b+1,9,7,'#8fd0ee');R(a+3,b+4,2,2,'s');R(a+6,b+4,2,2,'z');R(a+2,b+6,4,2,'m');R(a+6,b+6,3,2,'y')}
+ var F={C:'74447',A:'25755',B:'65656',U:'55557',R:'65655',L:'44447'};
+ function word(a,b,s,c){s.split('').forEach(function(q,i){var g=F[q].slice(-5);for(var r=0;r<5;r++)for(var j=0;j<3;j++)if(+g[r]&(4>>j))R(a+i*4+j,b+r,1,1,c)})}
+ function jeep(a,rider){var b=G-34+(mode==='go'?(t>>1)%2:0);
+  R(a+3,b,46,3,'c');R(a+8,b-8,34,8,'m');R(a+8,b-8,34,1,'y');R(a+8,b-1,34,1,'y');word(a+11,b-6,'CABURAL','#ffffff');
+  R(a+2,b+3,52,20,'c');R(a+5,b+4,32,9,'#24505c');if(rider){x.save();x.beginPath();x.rect(a+5,b+4,32,9);x.clip();head(a+15,b+4);x.restore()}[5,15,26,37].forEach(function(q){R(a+q,b+3,2,10,'c')});R(a+40,b+4,8,9,'#bfe6f2');
+  R(a+50,b+11,14,12,'c');R(a+54,b+9,5,2,'y');R(a+56,b+6,3,3,'d');R(a+62,b+14,3,4,'y');R(a+2,b+14,60,2,'m');R(a+2,b+16,60,2,'y');R(a+2,b+18,60,2,'e');R(a+2,b+20,60,2,'p');for(var i=0;i<7;i++)R(a+5+i*8,b+17,2,2,'#ffffff');R(a,b+22,66,3,'d');
+  [12,50].forEach(function(q){var w=(t>>1)%2;R(a+q-1,b+23,12,8,'k');R(a+q+1,b+21,8,12,'k');R(a+q+2,b+24,6,6,'c');R(a+q+(w?2:4),b+(w?26:24),w?6:2,w?2:6,'d')})}
+ function draw(){x.setTransform(k,0,0,k,0,0);R(0,0,VW,VH,'#bfe6f2');R(0,34,VW,26,'#d6eef0');R(0,60,VW,26,'#fdeec7');
+  [[20,26],[96,20],[170,30]].forEach(function(c,i){var a=((c[0]-d*.12)%280+280)%280-30;R(a,c[1],22,5,'#ffffff');R(a+5,c[1]-3,10,3,'#ffffff')});
+  for(var i=0;i<7;i++){var a=((i*50-d*.25)%350+350)%350-60;R(a,G-30,51,30,'#9ccf9a');R(a+6,G-36,30,6,'#9ccf9a');R(a+13,G-40,14,4,'#9ccf9a')}
+  R(0,G-12,VW,12,'#6fb36a');
+  for(i=0;i<3;i++){a=((i*130-d*.6)%390+390)%390-60;kubo(a);palm(a+62)}
+  for(i=0;i<25;i++){a=((i*12-d*.35)%300+300)%300-14;var y=8+Math.sin(i%25*Math.PI/6)*3;R(a,y-1,12,1,'f');R(a+2,y,8,3,['m','y','e','p','o'][i%5]);R(a+3,y+3,6,2,['m','y','e','p','o'][i%5]);R(a+5,y+5,2,2,['m','y','e','p','o'][i%5])}
+  R(0,G,VW,4,'#d9a35b');R(0,G+4,VW,VH-G-4,'#b9783a');for(i=0;i<42;i++){a=((i*6-d)%252+252)%252-6;R(a,G+9,3,3,['m','y','e','p'][i%4]);R(a+3,G+12,3,3,['y','m','p','e'][i%4]);R(a,G+15,3,3,['e','p','m','y'][i%4])}
+  var X=18+p*.42,f=Math.floor(d/4),Y=G-33-Math.max(0,Math.sin(hop*Math.PI)*17);
+  if(mode==='walk'){var q=(d+60)%150,z=X+150-q-8;if(q<149&&z>X+4&&z<VW)photo(z,G-52+Math.round(Math.sin(t/4)*1.5));if(!hop&&z-X<26&&z-X>5&&q<149)hop=.01;if(z<=X+9&&z>X+3){got++;for(i=0;i<7;i++)spark.push([X+10,G-46,Math.cos(i*.9)*3,Math.sin(i*.9)*3-1,9,'myepo'[i%5]]);d+=7}cousin(X,Y,hop?1:f)}
+  else if(mode==='come'){jeep(VW-(VW-J)*Math.min(1,mt/9),false);cousin(X,G-33,still?1:f)}
+  else if(mode==='ride'){var u=Math.min(1,mt/6);jeep(J,mt>6);if(mt<=6)cousin(X+(J+14-X)*u,G-33-Math.sin(u*Math.PI)*16-u*4,1)}
+  else jeep(J+mt*mt*1.6,true);
+  spark=spark.filter(function(s){s[0]+=s[2];s[1]+=s[3];s[3]+=.35;R(s[0],s[1],2,2,s[5]);return--s[4]>0})}
+ function step(){t++;mt++;if(mode==='walk'||mode==='come'&&mt<9)d+=2;if(hop){hop+=.085;if(hop>=1)hop=0}
+  if(mode==='come'&&mt>10){mode='ride';mt=0}else if(mode==='ride'&&mt>9){mode='go';mt=0;for(var i=0;i<16;i++)spark.push([J+2,G-8,-2-Math.random()*3,-Math.random()*4,12,'myepo'[i%5]])}else if(mode==='go'&&mt>9){var f=done;stop();if(f)f()}}
+ function loop(n){if(!on)return;raf=requestAnimationFrame(loop);if(n-last<62)return;last=n;step();if(on)draw()}
+ function stop(){on=false;cancelAnimationFrame(raf);done=null}
+ return{start:function(){stop();size();d=0;t=0;p=0;hop=0;spark=[];mode='walk';mt=0;on=!still;draw();if(on)raf=requestAnimationFrame(loop)},
+  set:function(v){p=v;if(still)draw()},
+  finish:function(){p=100;return new Promise(function(ok){if(!on){ok();return}done=ok;hop=0;mode='come';mt=0;setTimeout(function(){if(done===ok){stop();ok()}},4500)})},stop:stop}}
+(function(){var $=function(i){return document.getElementById(i)},busy=false,sent=false,IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+function wait(t){return new Promise(function(r){setTimeout(r,t)})}
+function msg(t,bad){$('m').textContent=t;$('m').className=bad?'bad':''}
+/* ---- The Festive Banig 1 + 3 souvenir: same sizes and places as Landscape 1 + 3 on the laptop ---- */
+var W=2400,H=1600,S=[{x:120,y:542,w:1260,h:868,p:18},{x:1430,y:78,w:850,h:426,p:15},{x:1430,y:530,w:850,h:426,p:15},{x:1430,y:982,w:850,h:428,p:15}],P=[null,null,null,null],out=null,edit=-1;
+var EXEC='https://script.google.com/macros/s/AKfycbxTsY0-9vSCNAlp-Aq-nEwlbCTlHrQeBhtXsG02a_aHoPLSbBXeJsLzWafBYALPW11i/exec',shut=false;
+/* No cookies are ever sent, so Google never looks at the accounts on the phone (school accounts get blocked otherwise). */
+async function post(o,ms){var c=window.AbortController?new AbortController():null,t=setTimeout(function(){c&&c.abort()},ms);try{var r=await fetch(EXEC,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify(o),signal:c?c.signal:undefined});return await r.json()}finally{clearTimeout(t)}}
+function get(k){return fetch(k==='heads'?'heads.txt?v=143346d4':'art.json?v=143346d4').then(function(r){if(!r.ok)throw 0;return r.text()})}
+var SYS='-apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif',art=null,find=null,artReady=(async function(){
+  for(var t=0;t<4;t++){try{var s=await get('');if(!s)return;var j=JSON.parse(s),o={};await Promise.all(['land','crest','banig'].map(function(k){return new Promise(function(ok,no){var i=new Image();i.onload=function(){o[k]=i;ok()};i.onerror=no;i.src=j[k]})}));art=o;base={};draw();$('cr').src=j.crest;$('cr').hidden=false;return}catch(e){}await wait(1200*(t+1)*(.6+Math.random()*.8))}})();
+function rr(x,a,b,w,h,r){r=Math.min(r,w/2,h/2);x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function star(x,a,b,R,q,f){x.beginPath();for(var i=0;i<10;i++){var g=-Math.PI/2+i*Math.PI/5,z=i%2?q:R;x[i?'lineTo':'moveTo'](a+z*Math.cos(g),b+z*Math.sin(g))}x.closePath();x.fillStyle=f;x.fill();x.lineWidth=2.5;x.strokeStyle='#FFFFFF';x.stroke()}
+function weave(){var t=document.createElement('canvas');t.width=t.height=96;var x=t.getContext('2d');if(art){x.imageSmoothingQuality='high';x.translate(48,48);x.rotate(Math.PI/2);x.drawImage(art.banig,-48,-48,96,96)}else ['#c81d60','#f6b51e','#0c6b46','#3a1f63'].forEach(function(c,i){x.fillStyle=c;for(var k=-4;k<8;k+=4){x.beginPath();x.moveTo((i+k)*24,96);x.lineTo((i+k)*24+96,0);x.lineTo((i+k)*24+120,0);x.lineTo((i+k)*24+24,96);x.fill()}});return t}
+var base={};
+function frame(k){if(base[k])return base[k];var c=document.createElement('canvas'),x=c.getContext('2d');c.width=W*k;c.height=H*k;x.scale(k,k);x.imageSmoothingQuality='high';
+ function glow(q,b,y){x.shadowColor=q;x.shadowBlur=b*k;x.shadowOffsetY=y*k}
+ if(art)x.drawImage(art.land,0,0,W,H);else{var g=x.createLinearGradient(0,0,W,H);['#f9c9dc','#fdf0c4','#d9ecf5','#f7c3d3'].forEach(function(q,i){g.addColorStop(i/3,q)});x.fillStyle=g;x.fillRect(0,0,W,H)}
+ var v=x.createLinearGradient(0,0,0,H);v.addColorStop(0,'rgba(255,253,250,.054)');v.addColorStop(.28,'rgba(255,254,252,.12)');v.addColorStop(.72,'rgba(255,254,252,.12)');v.addColorStop(1,'rgba(255,250,246,.042)');x.fillStyle=v;x.fillRect(0,0,W,H);
+ S.forEach(function(s){var a=s.x+s.w/2,b=s.y+s.h/2,r=Math.max(s.w,s.h)*.68,q=x.createRadialGradient(a,b,r*.35,a,b,r);q.addColorStop(0,'rgba(255,255,255,.32)');q.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=q;x.fillRect(s.x-90,s.y-90,s.w+180,s.h+180)});
+ var pat=x.createPattern(weave(),'repeat');
+ S.forEach(function(s){
+  x.save();glow('rgba(255,255,255,.9)',28,0);rr(x,s.x,s.y,s.w,s.h,20);x.fillStyle='#FFFDF8';x.fill();x.restore();x.save();glow('rgba(72,18,45,.22)',22,7);rr(x,s.x,s.y,s.w,s.h,20);x.fillStyle='#FFFDF8';x.fill();x.restore();x.lineWidth=1.8;x.strokeStyle='rgba(255,255,255,.95)';x.stroke();
+  x.save();rr(x,s.x+4,s.y+4,s.w-8,s.h-8,16);x.clip();x.globalAlpha=.72;x.fillStyle=pat;x.fillRect(s.x+4,s.y+4,s.w-8,s.h-8);x.restore();
+  var m=s.p-3;rr(x,s.x+m,s.y+m,s.w-2*m,s.h-2*m,12);x.fillStyle='#FFFFFF';x.fill();x.lineWidth=2;x.strokeStyle='#F6B51E';x.stroke()});
+ if(art)x.drawImage(art.crest,225,36,780,407);else{x.textAlign='center';x.lineJoin='round';x.fillStyle='#0c4633';x.font='900 84px "Sansita Swashed",Georgia,serif';x.fillText('Reymundo\u2013Teodora',615,130);x.font='400 170px Oi,"Sansita Swashed",Georgia,serif';x.lineWidth=26;x.strokeStyle='#3a1f63';x.strokeText('Cabural',615,300);x.fillStyle='#e0246e';x.fillText('Cabural',615,300);x.fillStyle='#0c4633';x.font='900 72px "Sansita Swashed",Georgia,serif';x.fillText('Family Reunion \u201926',615,410)}
+ var U=[[-78,7,41],[-36,-20,48],[24,-22,50],[76,6,41],[40,24,41],[-32,24,41],[0,4,48]];x.save();x.translate(1205,278);x.rotate(-.035);
+ function puff(e){U.forEach(function(p){x.beginPath();x.arc(p[0],p[1],p[2]+e,0,Math.PI*2);x.fill()})}
+ x.save();glow('rgba(85,20,50,.18)',18,6);x.fillStyle='#F6B51E';puff(4.5);x.restore();x.fillStyle='#FFFFFF';puff(0);x.textAlign='center';x.textBaseline='middle';
+ x.font='900 24px '+SYS;x.fillStyle='#C81D60';x.fillText('DEC',0,-11);x.font='900 28px '+SYS;x.fillStyle='#4B2A7B';x.fillText('2026',0,18);star(x,-106,-15,12,5.5,'#F6B51E');star(x,108,20,10.5,5,'#C81D60');x.restore();
+ var t='\uD83D\uDCF8 Family Picture Taking';x.font='800 26px '+SYS;var pw=x.measureText(t).width+44,l=750-pw/2;x.save();glow('rgba(65,16,42,.2)',14,4);rr(x,l-4.5,460.5,pw+9,63,31.5);x.fillStyle='#FFFFFF';x.fill();x.restore();rr(x,l,465,pw,54,27);x.fillStyle='#0B4A31';x.fill();x.lineWidth=2.8;x.strokeStyle='#F6B51E';x.stroke();x.fillStyle='#FFFDF8';x.textAlign='center';x.textBaseline='middle';x.fillText(t,750,493);
+ t='\uD83D\uDCCD La Familia Function Hall, Mobod, Oroquieta City   \u2022   \u266A "If We Hold On Together"';x.font='700 20px '+SYS;pw=Math.min(W-140,x.measureText(t).width+56);l=(W-pw)/2;x.save();glow('rgba(55,12,32,.22)',12,3);rr(x,l,1533,pw,42,21);x.fillStyle='rgba(255,255,255,.9)';x.fill();x.restore();x.lineWidth=2;x.strokeStyle='rgba(246,181,30,.85)';x.stroke();x.fillStyle='#3A142D';x.fillText(t,W/2,1555);
+ return base[k]=c}
+/* ---- Photos inside the frames. The head finder fills a frame as far as every head allows; without it, only a little of the bottom is trimmed. ---- */
+function fit(p,w,h){var a=p.c.width,b=p.c.height,cover=Math.max(w/a,h/b),all=Math.min(w/a,h/b),m=p.z?{z:Math.max(all,Math.min(cover*3,p.z*cover)),fx:p.fx,fy:p.fy}:aim(a,b,w,h,p.u),z=m.z;return{cover:cover,all:all,z:z,fx:m.fx,fy:m.fy,w:a*z,h:b*z,x:a*z>w?-(a*z-w)*m.fx:(w-a*z)/2,y:b*z>h?-(b*z-h)*m.fy:(h-b*z)/2}}
+function photo(x,p,X,Y,w,h){var f=fit(p,w,h),a=p.c.width,b=p.c.height;x.imageSmoothingQuality='high';if(f.w<w-1||f.h<h-1){var q=f.cover*1.08;x.drawImage(p.bl,X+(w-a*q)/2,Y+(h-b*q)/2,a*q,b*q);x.fillStyle='rgba(20,8,24,.28)';x.fillRect(X,Y,w,h)}x.drawImage(p.c,X+f.x,Y+f.y,f.w,f.h)}
+var looking=false;async function look(){if(looking||!find)return;looking=true;for(;;){var p=P.filter(function(q){return q&&q.u===undefined})[0];if(!p||busy||sent)break;try{p.u=await find(p.c)}catch(e){p.u=null}if(!busy&&!sent)draw()}looking=false}
+artReady.then(async function(){for(var t=0;t<4&&!find;t++){try{var s=await get('heads');if(!s)return;find=finder(s);look();return}catch(e){}await wait(2000*(t+1)*(.6+Math.random()*.8))}});
+function render(c,k,live){var x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.drawImage(frame(k),0,0);x.scale(k,k);
+ S.forEach(function(s,i){var X=s.x+s.p,Y=s.y+s.p,w=s.w-2*s.p,h=s.h-2*s.p;x.save();rr(x,X,Y,w,h,11);x.clip();
+  if(P[i])photo(x,P[i],X,Y,w,h);else{x.fillStyle='#fff6fa';x.fillRect(X,Y,w,h);x.fillStyle='#c81d60';x.textAlign='center';x.textBaseline='middle';x.font='900 '+(i?190:330)+'px "Sansita Swashed",Georgia,serif';x.fillText(i+1,X+w/2,Y+h/2-(i?30:60));x.fillStyle='#0c4633';x.font='700 '+(i?66:84)+'px '+SYS;x.fillText(i?'small photo':'big photo',X+w/2,Y+h-(i?66:150))}
+  x.restore();rr(x,X,Y,w,h,11);x.lineWidth=1.5;x.strokeStyle='#F6B51E';x.stroke();
+  if(live&&P[i]&&!busy){x.font='700 74px '+SYS;x.textAlign='center';x.textBaseline='middle';rr(x,X+w-214,Y+h-128,194,108,54);x.fillStyle='rgba(12,70,51,.88)';x.fill();x.fillStyle='#fff';x.fillText('Edit',X+w-117,Y+h-71)}})}
+var due=0;function draw(){if(!due)due=requestAnimationFrame(function(){due=0;if(!sent)render($('cv'),.5,true);if(edit>=0)drawEd()})}
+function count(){return P.filter(Boolean).length}
+function ui(keep){if(shut)return;var n=count();$('add').hidden=sent||n===4;$('go').hidden=sent||n<4;$('end').hidden=!sent;$('cv').hidden=sent;$('out').hidden=!sent;$('ios').hidden=!IOS;$('s').disabled=$('w').disabled=busy;$('s').textContent=busy?'Sending...':'Looks good, send it!';
+ $('ct').textContent=n?'Take photo '+(n+1)+' of 4':'Take a photo';$('ft').textContent=n?'Choose '+(4-n)+' more from phone':'Choose 4 from phone';
+ if(!keep)msg(n===4?'Your souvenir is ready! Tap a photo to move it, zoom it, or make it the big one.':n?(4-n)+(n===3?' more photo':' more photos')+' to go.':'Add 4 photos. Number 1 is the big one. Hold your phone sideways for the best fit.');draw()}
+/* ---- keep the photos if the phone reloads the page while the camera is open ---- */
+function db(fn){return new Promise(function(ok,no){var r=indexedDB.open('cabural_souvenir',1);r.onupgradeneeded=function(){r.result.createObjectStore('d')};r.onerror=no;r.onsuccess=function(){var t=r.result.transaction('d','readwrite'),q=fn(t.objectStore('d'));t.oncomplete=function(){r.result.close();ok(q&&q.result)};t.onerror=t.onabort=no}})}
+function keep(){return db(function(o){return o.put({t:Date.now(),p:P.map(function(p){return p&&{b:p.b,z:p.z,fx:p.fx,fy:p.fy}})},'p')}).catch(function(){})}
+function forget(){return db(function(o){return o.delete('p')}).catch(function(){})}
+/* ---- adding photos ---- */
+function shrunk(i,a,h,t){return new Promise(function(ok,no){var k=Math.min(1,1800/Math.max(a,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(a*k));c.height=Math.max(1,Math.round(h*k));var x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,c.width,c.height);
+ // A phone that is short of memory can say yes and still draw nothing.
+ var e=0;for(var q=0;q<5;q++)e+=x.getImageData(Math.floor(c.width*(q+.5)/5),Math.floor(c.height*(q+.5)/5),1,1).data[3];if(!e&&!/png|webp|gif/.test(t||'')){no(new Error('empty'));return}
+ c.toBlob(function(j){j?ok({c:c,bl:soft(c),b:j,z:0,fx:.5,fy:0}):no(new Error('jpeg'))},'image/jpeg',.9)})}
+function pic(b){return new Promise(function(ok,no){var i=new Image(),u=URL.createObjectURL(b);i.onload=function(){shrunk(i,i.naturalWidth,i.naturalHeight,b.type).then(function(r){URL.revokeObjectURL(u);ok(r)},no)};i.onerror=function(){URL.revokeObjectURL(u);no(new Error('open'))};i.src=u})}
+function bytes(b){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(r.result)};r.onerror=function(){no(new Error('cloud'))};r.readAsArrayBuffer(b)})}
+/* Some phones save HEIC photos, which most browsers cannot show. The reader for them is fetched only when one is chosen. */
+var heif=null;function heic(ab){if(!heif)heif=new Promise(function(ok,no){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/libheif-js@1.19.8/libheif-wasm/libheif-bundle.js';s.integrity='sha384-HXIRij9wEcFbMeYe8lcO83/544aNPhd8574RnlD/cQVbNPdq5iBkjgGPpxtsycNv';s.crossOrigin='anonymous';s.onload=function(){ok(typeof libheif==='function'?libheif():libheif)};s.onerror=function(){heif=null;no(new Error('heic'))};document.head.appendChild(s)});
+ return heif.then(function(L){var m=new L.HeifDecoder().decode(new Uint8Array(ab))[0];if(!m)throw new Error('heic');var w=m.get_width(),h=m.get_height(),c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d'),d=x.createImageData(w,h);return new Promise(function(ok,no){m.display(d,function(o){if(!o){no(new Error('heic'));return}x.putImageData(d,0,0);shrunk(c,w,h).then(ok,no)})})})}
+/* Try the easy way first, then the ways that help on phones with little memory, unusual files or slow storage. */
+async function load(b){try{return await pic(b)}catch(e){}var ab=await bytes(b);if(!ab.byteLength)throw new Error('cloud');
+ var t=String.fromCharCode.apply(null,new Uint8Array(ab,0,Math.min(16,ab.byteLength))),hc=/^....ftyp(hei|hev|mif1|msf1)/.test(t);if(hc){try{return await heic(ab)}catch(e){throw new Error('heic')}}
+ var n=new Blob([ab],{type:/^\x89PNG/.test(t)?'image/png':/^RIFF....WEBP/.test(t)?'image/webp':/^....ftypavi/.test(t)?'image/avif':'image/jpeg'});try{return await pic(n)}catch(e){}
+ if(window.createImageBitmap)try{var g=await createImageBitmap(n,{resizeWidth:1600,resizeQuality:'medium'});return await shrunk(g,g.width,g.height)}catch(e){}throw new Error('open')}
+var WHY={cloud:'That photo is still in the cloud or was moved. Open it in your Gallery first, then choose it here again.',heic:'That photo is a HEIC file and this phone could not read it. Open it, take a screenshot, then choose the screenshot.',open:'That photo could not be read. Please choose a different one, or take a new one here.'};
+var line=Promise.resolve();
+function add(fs,at){fs=[].slice.call(fs);if(!fs.length)return;line=line.then(async function(){var bad=0,extra=0,why='';msg('Adding your photo...');
+  for(var i=0;i<fs.length;i++){var k=at>=0?at:P.indexOf(null);if(k<0){extra=fs.length-i;break}try{P[k]=await load(fs[i]);out=null;draw();look()}catch(e){bad++;why=WHY[e&&e.message]||WHY.open}if(at>=0)break}
+  keep();ui();if(bad)msg((bad>1?bad+' photos were not added. ':'')+why,true);else if(extra)msg('Only 4 photos fit, so the first 4 are in. Tap a photo to change it.');if(edit>=0)openEd(edit)})}
+$('c').onchange=$('f').onchange=function(){add(this.files,-1);this.value=''};document.onpaste=function(e){if(!busy&&!sent&&e.clipboardData&&e.clipboardData.files.length)add(e.clipboardData.files,-1)};var slot=-1;$('r').onchange=function(){add(this.files,slot);this.value=''};
+$('cv').onclick=function(e){if(busy)return;var b=this.getBoundingClientRect(),X=(e.clientX-b.left)/b.width*W,Y=(e.clientY-b.top)/b.height*H;S.forEach(function(s,i){if(X>s.x&&X<s.x+s.w&&Y>s.y&&Y<s.y+s.h){if(P[i])openEd(i);else $('f').click()}})};
+/* ---- move, zoom, make big ---- */
+function box(){var s=S[edit];return{w:s.w-2*s.p,h:s.h-2*s.p}}
+function openEd(i){edit=i;out=null;var b=box();$('eh').textContent=i?'Small photo '+(i+1):'The big photo';$('ec').width=b.w;$('ec').height=b.h;$('eb').hidden=!i;$('ed').hidden=false;document.body.style.overflow='hidden';drawEd()}
+function drawEd(){var b=box(),p=P[edit],f=fit(p,b.w,b.h);photo($('ec').getContext('2d'),p,0,0,b.w,b.h);$('zf').textContent=f.z<f.cover*.999?'Fill the frame':'Show whole photo'}
+function hold(p,f){if(!p.z){p.z=f.z/f.cover;p.fx=f.fx;p.fy=f.fy}}
+function zoom(z){var b=box(),p=P[edit],f=fit(p,b.w,b.h),n=Math.max(f.all,Math.min(f.cover*3,z)),X=b.w/2-(b.w/2-f.x)*n/f.z,Y=b.h/2-(b.h/2-f.y)*n/f.z,w=p.c.width*n,h=p.c.height*n;hold(p,f);p.z=n/f.cover;if(w>b.w+1)p.fx=Math.max(0,Math.min(1,-X/(w-b.w)));if(h>b.h+1)p.fy=Math.max(0,Math.min(1,-Y/(h-b.h)));draw()}
+function now(){var b=box();return fit(P[edit],b.w,b.h)}
+$('zi').onclick=function(){zoom(now().z*1.15)};$('zo').onclick=function(){zoom(now().z/1.15)};
+$('zf').onclick=function(){var f=now(),p=P[edit];if(f.z<f.cover*.999){var b=box(),m=place(p.c.width,p.c.height,b.w,b.h,p.u,f.cover);p.z=1;p.fx=m.fx;p.fy=p.u?m.fy:.1}else p.z=f.all/f.cover;draw()};
+$('eb').onclick=function(){var i=edit,t=P[0];P[0]=P[i];P[i]=t;[P[0],P[i]].forEach(function(p){if(p){p.z=0;p.fx=.5;p.fy=0}});openEd(0)};
+$('er').onclick=function(){slot=edit;$('r').click()};
+$('ex').onclick=function(){edit=-1;$('ed').hidden=true;document.body.style.overflow='';keep();ui()};
+var pt={},gap=0,c=$('ec');c.onpointerdown=function(e){c.setPointerCapture(e.pointerId);pt[e.pointerId]=[e.clientX,e.clientY];gap=0};c.onpointerup=c.onpointercancel=function(e){delete pt[e.pointerId];gap=0};
+c.onpointermove=function(e){var o=pt[e.pointerId];if(!o||edit<0)return;pt[e.pointerId]=[e.clientX,e.clientY];var ids=Object.keys(pt),b=box(),k=b.w/c.getBoundingClientRect().width;
+ if(ids.length>1){var A=pt[ids[0]],B=pt[ids[1]],g=Math.hypot(A[0]-B[0],A[1]-B[1]);if(gap)zoom(now().z*g/gap);gap=g;return}
+ var p=P[edit],f=now();hold(p,f);out=null;if(f.w>b.w+1)p.fx=Math.max(0,Math.min(1,p.fx-(e.clientX-o[0])*k/(f.w-b.w)));if(f.h>b.h+1)p.fy=Math.max(0,Math.min(1,p.fy-(e.clientY-o[1])*k/(f.h-b.h)));draw()};
+/* ---- finish and send ---- */
+function b64(blob){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(r.result.split(',')[1])};r.onerror=no;r.readAsDataURL(blob)})}
+async function make(){await Promise.race([artReady,wait(20000)]);var c=document.createElement('canvas');c.width=W;c.height=H;render(c,1);delete base[1];
+ var t=document.createElement('canvas');t.width=760;t.height=507;t.getContext('2d').drawImage(c,0,0,760,507);var b=await new Promise(function(r){c.toBlob(r,'image/jpeg',.87)});c.width=c.height=0;
+ return{b:b,url:URL.createObjectURL(b),pre:t.toDataURL('image/jpeg',.62).split(',')[1],uid:(Date.now().toString(36)+Math.random().toString(36).slice(2,12)).replace(/\W/g,'')}}
+async function call(p){p.guest='send';var r=await post(p,180000);if(r&&r.album)ALB=r.album;return r}
+/* The browser cannot see how much of an upload has left the phone, so the walk follows the size and the connection, slows down near the end,
+   and reaches 100% only when Google has answered that the souvenir is saved. */
+var scene=walker($('wc')),pg=0,tick=0,LINES=[[8,'Packing your 4 photos...'],[30,'Walking to the reunion...'],[52,'Saying hello to the cousins...'],[74,'Picking up more photos...'],[88,'Almost there...'],[101,'Waiting for the jeepney...']];
+function setP(v,t){pg=v>=100?100:Math.max(pg,Math.min(97,v));$('wb').style.width=pg+'%';$('wp').textContent=Math.floor(pg)+'%';$('wg').setAttribute('aria-valuenow',Math.floor(pg));scene.set(pg);var l=t||LINES.filter(function(q){return pg<q[0]})[0][1];if($('wm').textContent!==l)$('wm').textContent=l}
+function waitOn(){pg=0;$('wh').textContent='Please wait...';$('wf').hidden=true;$('wk').hidden=false;$('wc').style.opacity=1;$('wt').hidden=false;$('wt').scrollTop=0;document.body.style.overflow='hidden';scene.start();setP(1)}
+function waitOff(){clearInterval(tick);scene.stop();$('wt').hidden=true;document.body.style.overflow=''}
+function going(kb){var t0=Date.now(),c=navigator.connection||{},T=2500+kb*8/Math.max(120,Math.min(4000,(c.downlink||2)*250))*1000,q='';clearInterval(tick);tick=setInterval(function(){var t=(Date.now()-t0)/T;setP(10+76*(1-Math.exp(-1.7*t))+10*(1-Math.exp(-.12*t)),q)},200);return function(m){q=m}}
+$('s').onclick=async function(){if(busy||count()<4)return;busy=true;ui(1);msg('');waitOn();var r=null,lock=null;try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(function(l){lock=l;if(!busy)l.release()},function(){})}catch(e){}
+ try{await wait(250);if(!out)out=await make();setP(8);var data=await b64(out.b),say=going(data.length/1024);
+  // Google runs 30 uploads at a time. When it is full, wait a little and try again; the same souvenir is never saved twice.
+  for(var t=0;t<10;t++){r=null;try{r=await call({data:data,mime:'image/jpeg',uid:out.uid,pre:out.pre,who:$('w').value})}catch(e){}if(r&&!r.retry)break;say(navigator.onLine===false?'No internet right now. Trying again by itself...':'Many cousins are sending right now. You are in line.');await wait(Math.min(15000,1500*Math.pow(1.6,t))*(.6+Math.random()*.8));say('')}}catch(e){}
+ clearInterval(tick);
+ if(r&&r.ok){setP(100,'Saved! Here comes your souvenir...');await scene.finish();busy=false;sent=true;$('out').src=out.url;$('out').className='new';forget();waitOff();ui(1);msg('Thank you! Your souvenir is on the way to the Photobooth Wall. Save your copy here:');$('out').scrollIntoView&&$('out').scrollIntoView({behavior:'smooth',block:'start'})}
+ else{busy=false;ui(1);scene.stop();$('wh').textContent='Not sent yet';$('wc').style.opacity=.45;$('wm').textContent=((r&&r.error)||'The signal is weak.')+' Your 4 photos are safe on this phone.';$('wk').hidden=true;$('wf').hidden=false;$('wr').focus()}
+ if(lock)try{lock.release()}catch(e){}};
+$('wr').onclick=function(){$('s').click()};$('wx').onclick=function(){waitOff();msg('Not sent yet. Tap the button to try again.',true)};
+/* Facebook, Messenger and similar apps open links in their own small browser, where photo buttons can fail. */
+if(/FBAN|FBAV|FB_IAB|Instagram|Messenger|MicroMessenger|Line\/|TikTok|; wv\)/.test(navigator.userAgent)&&/Android/.test(navigator.userAgent)){$('ia').hidden=false;$('ic').href='intent://'+$('ic').href.replace(/^https:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end'}
+/* ---- give the same souvenir back to the guest ---- */
+async function give(b,name){
+ if(IOS&&navigator.share&&navigator.canShare){try{var file=new File([b],name,{type:'image/jpeg'});if(navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(x){if(x&&x.name==='AbortError')return}}
+ var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;a.target='_self';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},6e4)}
+$('sv').onclick=function(){give(out.b,'Cabural-Reunion-26-'+out.uid.slice(0,8)+'.jpg')};
+/* ---- everyone's souvenirs, shown right here: no Google account needed ---- */
+var ALB='',seen=null;
+function closeAl(){$('al').hidden=true;$('big').hidden=true;document.body.style.overflow=''}
+function face(id,w){return 'https://lh3.googleusercontent.com/d/'+encodeURIComponent(id)+'=w'+w}
+$('all').onclick=async function(){$('al').hidden=false;$('big').hidden=true;$('al').scrollTop=0;document.body.style.overflow='hidden';$('ag').textContent='';$('am').textContent='Getting the photos...';$('af').hidden=true;
+ var r=null;for(var t=0;t<3&&!(r&&r.ok);t++){if(t)await wait(1500*t);try{r=await post({guest:'album',uid:out.uid},30000)}catch(e){}}
+ if(ALB){$('af').href=ALB;$('af').hidden=false}
+ if(!r||!r.ok){$('am').textContent='The photos could not load. Check your signal and try again.';return}
+ $('am').textContent=r.photos.length+(r.photos.length===1?' souvenir so far.':' souvenirs so far. Tap one to see it bigger and save it.');
+ r.photos.slice().reverse().forEach(function(p){var b=document.createElement('button'),i=new Image();b.type='button';b.setAttribute('aria-label','Souvenir'+(p.who?' from '+p.who:''));i.loading='lazy';i.referrerPolicy='no-referrer';i.alt='';i.onerror=function(){if(!i.x){i.x=1;setTimeout(function(){i.src=face(p.id,401)},2500)}};i.src=face(p.id,400);b.appendChild(i);b.onclick=function(){seen=p;$('bi').src=face(p.id,1200);$('bw').textContent=p.who||'';$('big').hidden=false;$('bs').focus()};$('ag').appendChild(b)})};
+$('ax').onclick=closeAl;$('bx').onclick=function(){$('big').hidden=true;$('bi').removeAttribute('src')};
+$('bs').onclick=async function(){var b=this,p=seen;b.disabled=true;b.textContent='Saving...';try{var r=await fetch(face(p.id,2400),{credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw 0;await give(await r.blob(),'Cabural-Reunion-26-'+p.id.slice(-8)+'.jpg');b.textContent='Save this photo'}catch(e){b.textContent='Not saved. Tap to try again'}b.disabled=false};
+/* Is the photobooth open? This also wakes Google up, so the first souvenir goes faster. */
+post({guest:'info'},30000).then(function(r){if(!r||!r.ok)return;if(r.manual)$('top').textContent='Pick 4 photos, 1 big and 3 small. Your souvenir shows on the Photobooth Wall and in the family album once approved. You keep a copy too.';if(r.closed){$('add').hidden=$('go').hidden=true;shut=true;msg('Uploads are closed. Thank you for joining!')}},function(){});
+$('more').onclick=function(){P=[null,null,null,null];out=null;sent=false;ui();window.scrollTo(0,0)};
+ui();if(document.fonts)Promise.all([document.fonts.load('900 40px "Sansita Swashed"','1234'),document.fonts.load('400 40px Oi','Cabural')]).then(function(){base={};draw()},function(){});
+db(function(o){return o.get('p')}).then(async function(d){if(!d||count()||Date.now()-d.t>24e5||!d.p.some(Boolean))return;var L=await Promise.all(d.p.map(async function(q){if(!q)return null;var p=await load(q.b);p.z=q.z;p.fx=q.fx;p.fy=q.fy;return p}));if(count()||busy||sent)return;P=L;ui();look();if(count()<4)msg('Your photos are still here. '+(4-count())+' more to go.')}).catch(function(){});
+})()
+</script></body></html>
