@@ -77,13 +77,16 @@ function banigTrim(x,s){var e=3,T=s.p+e-2,X=s.x-e,Y=s.y-e,w=s.w+2*e,h=s.h+2*e,c=
  [[X,Y],[X+w-T,Y],[X,Y+h-T],[X+w-T,Y+h-T]].forEach(function(k){for(var i=0;i<9;i++){x.fillStyle=i===4?C[2][1]:C[i%2?1:0][1];x.fillRect(k[0]+(i%3)*c+g,k[1]+(i/3|0)*c+g,c-2*g,c-2*g)}});
  x.lineWidth=3;x.strokeStyle='#ffc93f';x.strokeRect(X-1.5,Y-1.5,w+3,h+3);x.strokeRect(X+T+1,Y+T+1,w-2*T-2,h-2*T-2);x.lineWidth=2;x.strokeStyle='#fffdf3';x.strokeRect(X-4,Y-4,w+8,h+8);x.restore()}
 /* The date in its cloud. "December 27, 2026" becomes a small calendar page: month, big day, year. k scales the shadow. */
-function dateCloud(x,cx,cy,t,k,red,blue){t=String(t||'').trim().toUpperCase();if(!t)return;var U=[[-78,7,41],[-36,-20,48],[24,-22,50],[76,6,41],[40,24,41],[-32,24,41],[0,4,48]],F='-apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif',m=t.match(/^([A-Z.]+) +(\d{1,2}),? +(\d{4})$/);
+function dateCloud(x,cx,cy,t,k,red,blue,s){t=String(t||'').trim().toUpperCase();if(!t)return;var U=[[-78,7,41],[-36,-20,48],[24,-22,50],[76,6,41],[40,24,41],[-32,24,41],[0,4,48]],F='-apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif',m=t.match(/^([A-Z.]+) +(\d{1,2}),? +(\d{4})$/);
  function puff(e){U.forEach(function(p){x.beginPath();x.arc(p[0]*1.6,p[1]*1.62,p[2]*1.6+e,0,Math.PI*2);x.fill()})}
  function star(a,b,R,f){x.beginPath();for(var i=0;i<10;i++){var g=-Math.PI/2+i*Math.PI/5,z=i%2?R*.47:R;x[i?'lineTo':'moveTo'](a+z*Math.cos(g),b+z*Math.sin(g))}x.closePath();x.fillStyle=f;x.fill();x.lineWidth=3;x.strokeStyle='#fff';x.stroke()}
  function line(s,y,z,c,w){x.font='900 '+z+'px '+F;while(z>20&&x.measureText(s).width>w)x.font='900 '+--z+'px '+F;x.fillStyle=c;x.fillText(s,0,y)}
- x.save();x.translate(cx,cy);x.rotate(-.035);x.save();x.shadowColor='rgba(85,20,50,.28)';x.shadowBlur=20*k;x.shadowOffsetY=7*k;x.fillStyle='#f6b51e';puff(7);x.restore();x.fillStyle='#fff';puff(0);x.textAlign='center';x.textBaseline='middle';
+ x.save();x.translate(cx,cy);x.rotate(-.035);if(s)x.scale(s,s);x.save();x.shadowColor='rgba(85,20,50,.28)';x.shadowBlur=20*k;x.shadowOffsetY=7*k;x.fillStyle='#f6b51e';puff(7);x.restore();x.fillStyle='#fff';puff(0);x.textAlign='center';x.textBaseline='middle';
  if(m){line(m[1],-47,38,red,216);line(m[2],10,88,blue,250);line(m[3],62,38,red,200)}else{var w=t.split(/\s+/);if(w.length>1){line(w.slice(0,-1).join(' '),-22,48,red,290);line(w[w.length-1],30,54,blue,280)}else line(t,4,54,red,290)}
  star(-172,-32,18,'#f6b51e');star(175,34,16,red);x.restore()}
+/* Raymundo and Teodora in their gold frame, between the logo and the small photos (Landscape 1 + 3). */
+var MEDAL={cx:1207,cy:147,w:384,h:246,cloud:{cx:1207,cy:407,s:.93}};
+function medal(x,i,k){var m=MEDAL;x.save();x.imageSmoothingQuality='high';x.shadowColor='rgba(55,10,45,.42)';x.shadowBlur=20*k;x.shadowOffsetY=7*k;x.drawImage(i,m.cx-m.w/2,m.cy-m.h/2,m.w,m.h);x.restore()}
 /* "Please wait" scene: a Cabural cousin walks to the reunion while the souvenir is being sent.
    Everything is drawn with small squares, so there is nothing to download and old phones stay quick. */
 function walker(cv){
@@ -141,9 +144,9 @@ var W=2400,H=1600,S=[{x:120,y:542,w:1260,h:868,p:37},{x:1430,y:58,w:850,h:434,p:
 var EXEC='https://script.google.com/macros/s/AKfycbxTsY0-9vSCNAlp-Aq-nEwlbCTlHrQeBhtXsG02a_aHoPLSbBXeJsLzWafBYALPW11i/exec',shut=false;
 /* No cookies are ever sent, so Google never looks at the accounts on the phone (school accounts get blocked otherwise). */
 async function post(o,ms){var c=window.AbortController?new AbortController():null,t=setTimeout(function(){c&&c.abort()},ms);try{var r=await fetch(EXEC,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify(o),signal:c?c.signal:undefined});return await r.json()}finally{clearTimeout(t)}}
-function get(k){return fetch(k==='heads'?'heads.txt?v=71073c03':'art.json?v=71073c03').then(function(r){if(!r.ok)throw 0;return r.text()})}
+function get(k){return fetch(k==='heads'?'heads.txt?v=1a26c04a':'art.json?v=1a26c04a').then(function(r){if(!r.ok)throw 0;return r.text()})}
 var SYS='-apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif',art=null,find=null,artReady=(async function(){
-  for(var t=0;t<4;t++){try{var s=await get('');if(!s)return;var j=JSON.parse(s),o={};await Promise.all(['land','crest'].map(function(k){return new Promise(function(ok,no){var i=new Image();i.onload=function(){o[k]=i;ok()};i.onerror=no;i.src=j[k]})}));o.k=j.k||1;art=o;base={};draw();$('cr').src=j.crest;$('cr').hidden=false;return}catch(e){}await wait(1200*(t+1)*(.6+Math.random()*.8))}})();
+  for(var t=0;t<4;t++){try{var s=await get('');if(!s)return;var j=JSON.parse(s),o={};await Promise.all(['land','crest','medal'].filter(function(k){return j[k]}).map(function(k){return new Promise(function(ok,no){var i=new Image();i.onload=function(){o[k]=i;ok()};i.onerror=no;i.src=j[k]})}));o.k=j.k||1;art=o;base={};draw();$('cr').src=j.crest;$('cr').hidden=false;return}catch(e){}await wait(1200*(t+1)*(.6+Math.random()*.8))}})();
 function rr(x,a,b,w,h,r){r=Math.min(r,w/2,h/2);x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
 function star(x,a,b,R,q,f){x.beginPath();for(var i=0;i<10;i++){var g=-Math.PI/2+i*Math.PI/5,z=i%2?q:R;x[i?'lineTo':'moveTo'](a+z*Math.cos(g),b+z*Math.sin(g))}x.closePath();x.fillStyle=f;x.fill();x.lineWidth=2.5;x.strokeStyle='#FFFFFF';x.stroke()}
 var base={};
@@ -153,7 +156,7 @@ function paint(x,k){x.setTransform(k,0,0,k,0,0);x.imageSmoothingQuality='high';
  if(art)x.drawImage(art.land,0,0,W,H);else{var g=x.createLinearGradient(0,0,W,H);['#f9c9dc','#fdf0c4','#d9ecf5','#f7c3d3'].forEach(function(q,i){g.addColorStop(i/3,q)});x.fillStyle=g;x.fillRect(0,0,W,H)}
  S.forEach(function(s){x.save();glow('rgba(40,5,45,.5)',26,9);x.fillStyle='#fffdf3';x.fillRect(s.x-8,s.y-8,s.w+16,s.h+16);x.restore();banigTrim(x,s)});
  if(art)x.drawImage(art.crest,225,36,780,407);else{x.textAlign='center';x.lineJoin='round';x.fillStyle='#0c4633';x.font='900 84px "Sansita Swashed",Georgia,serif';x.fillText('Raymundo\u2013Teodora',615,130);x.font='400 170px Oi,"Sansita Swashed",Georgia,serif';x.lineWidth=26;x.strokeStyle='#3a1f63';x.strokeText('Cabural',615,300);x.fillStyle='#e0246e';x.fillText('Cabural',615,300);x.fillStyle='#0c4633';x.font='900 72px "Sansita Swashed",Georgia,serif';x.fillText('26th Family Reunion',615,410)}
- dateCloud(x,1212,268,'December 27, 2026',k,'#C81D60','#4B2A7B');
+ if(art&&art.medal)medal(x,art.medal,k);var q=art&&art.medal?MEDAL.cloud:{cx:1212,cy:268};dateCloud(x,q.cx,q.cy,'December 27, 2026',k,'#C81D60','#4B2A7B',q.s);
  var t='\uD83D\uDCF8 Family Picture Taking';x.font='800 32px '+SYS;var pw=x.measureText(t).width+56,l=750-pw/2;x.save();glow('rgba(65,16,42,.2)',14,4);rr(x,l-4.5,453.5,pw+9,69,34.5);x.fillStyle='#FFFFFF';x.fill();x.restore();rr(x,l,458,pw,60,30);x.fillStyle='#0B4A31';x.fill();x.lineWidth=2.8;x.strokeStyle='#F6B51E';x.stroke();x.fillStyle='#FFFDF8';x.textAlign='center';x.textBaseline='middle';x.fillText(t,750,489);
  t='\uD83D\uDCCD La Familia Function Hall, Mobod, Oroquieta City';x.font='700 30px '+SYS;pw=Math.min(W-140,x.measureText(t).width+56);l=(W-pw)/2;x.save();glow('rgba(55,12,32,.22)',12,3);rr(x,l,1523,pw,56,28);x.fillStyle='rgba(255,255,255,.94)';x.fill();x.restore();x.lineWidth=3;x.strokeStyle='rgba(246,181,30,.85)';x.stroke();x.fillStyle='#3A142D';x.fillText(t,W/2,1552)}
 /* ---- Photos inside the frames. The head finder fills a frame as far as every head allows; without it, only a little of the bottom is trimmed. ---- */
